@@ -72,23 +72,23 @@ obstaculos = []
 colliders_mapa = []
 
 
-for i in range(len(mapa_joguinho)):
-    for j in range(len(mapa_joguinho[i])):
-        letra = mapa_joguinho[i][j]
-        x_mundo = j * tile_size_joguinho
+# for i in range(len(mapa_joguinho)):
+#     for j in range(len(mapa_joguinho[i])):
+#         letra = mapa_joguinho[i][j]
+#         x_mundo = j * tile_size_joguinho
 
-        if letra == "D":  # Cano de baixo
-            y_mundo = i * tile_size_joguinho
-            rect = pygame.Rect(x_mundo, y_mundo, LARGURA_PIPE_CANO, ALTURA_PIPE_CANO)
-            obstaculos.append((pipe_cano_baixo, rect))
-            colliders_mapa.append(rect)
+#         if letra == "D":  # Cano de baixo
+#             y_mundo = i * tile_size_joguinho
+#             rect = pygame.Rect(x_mundo, y_mundo, LARGURA_PIPE_CANO, ALTURA_PIPE_CANO)
+#             obstaculos.append((pipe_cano_baixo, rect))
+#             colliders_mapa.append(rect)
 
-        elif letra == "U":  # Cano de cima
-            y_boca = (i + 1) * tile_size_joguinho
-            y_mundo = y_boca - ALTURA_PIPE_CANO
-            rect = pygame.Rect(x_mundo, y_mundo, LARGURA_PIPE_CANO, ALTURA_PIPE_CANO)
-            obstaculos.append((pipe_cano_cima, rect))
-            colliders_mapa.append(rect)
+#         elif letra == "U":  # Cano de cima
+#             y_boca = (i + 1) * tile_size_joguinho
+#             y_mundo = y_boca - ALTURA_PIPE_CANO
+#             rect = pygame.Rect(x_mundo, y_mundo, LARGURA_PIPE_CANO, ALTURA_PIPE_CANO)
+#             obstaculos.append((pipe_cano_cima, rect))
+#             colliders_mapa.append(rect)
 
 while True:
     for event in pygame.event.get():
@@ -115,8 +115,14 @@ while True:
     LIMITE_DIREITO_MAPA = LARGURA_BACKGROUND - mapa_x
 
     if LIMITE_DIREITO_MAPA >= coordenada_x_prox_elem:
-        print("Gerar novo elemento em x =", coordenada_x_prox_elem)
+        rect = pygame.Rect(coordenada_x_prox_elem, 300, LARGURA_PIPE_CANO, ALTURA_PIPE_CANO)
+        obstaculos.append((pipe_cano_baixo, rect))
+        colliders_mapa.append(rect)
         coordenada_x_prox_elem += TAM_PASSO_GERAR_NOVO_ELEM
+    
+    while (len(colliders_mapa) > 0) and (colliders_mapa[0].right + mapa_x < 0):
+        obstaculos.pop(0) 
+        colliders_mapa.pop(0)
     
     collider_jogador_x = pygame.Rect(pos_x - mapa_x, pos_y, LARGURA_YELLOWBIRD, ALTURA_YELLOWBIRD)
     idx_x = collider_jogador_x.collidelist(colliders_mapa)
