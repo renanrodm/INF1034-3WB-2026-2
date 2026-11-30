@@ -46,7 +46,10 @@ vel_y = 0
 gravidade = 0.001
 
 mapa_x = 0 
+TAM_PASSO_GERAR_NOVO_ELEM = LARGURA_BACKGROUND
+coordenada_x_prox_elem = LARGURA_BACKGROUND
 vel_mapa = 0.2
+
 
 mapa_joguinho = [
         "XXXXXXXXXXXXXXXXXXXXXXXXXXXUXXXXXXXXXXXXXXXXXXXXXXXXXXUXXXXXXXXXXXXXXXXXUXXXXXXXXXXXXXXUXXXXXXXXXXXXXX",  # linha 0 (y = 0)
@@ -109,7 +112,11 @@ while True:
     # ==================================
     #       MOVIMENTAÇÃO EIXOS E COLISÕES
     # ==================================
-   
+    LIMITE_DIREITO_MAPA = LARGURA_BACKGROUND - mapa_x
+
+    if LIMITE_DIREITO_MAPA >= coordenada_x_prox_elem:
+        print("Gerar novo elemento em x =", coordenada_x_prox_elem)
+        coordenada_x_prox_elem += TAM_PASSO_GERAR_NOVO_ELEM
     
     collider_jogador_x = pygame.Rect(pos_x - mapa_x, pos_y, LARGURA_YELLOWBIRD, ALTURA_YELLOWBIRD)
     idx_x = collider_jogador_x.collidelist(colliders_mapa)
