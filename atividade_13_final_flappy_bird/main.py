@@ -1,6 +1,7 @@
 import pygame, sys
 from pygame.locals import QUIT
 from pathlib import Path
+import random
 DIRETORIO_BASE = Path(__file__).parent
 
 pygame.init()
@@ -46,21 +47,10 @@ vel_y = 0
 gravidade = 0.001
 
 mapa_x = 0 
-TAM_PASSO_GERAR_NOVO_ELEM = LARGURA_BACKGROUND
+TAM_PASSO_GERAR_NOVO_ELEM = 220
 coordenada_x_prox_elem = LARGURA_BACKGROUND
 vel_mapa = 0.2
 
-
-mapa_joguinho = [
-        "XXXXXXXXXXXXXXXXXXXXXXXXXXXUXXXXXXXXXXXXXXXXXXXXXXXXXXUXXXXXXXXXXXXXXXXXUXXXXXXXXXXXXXXUXXXXXXXXXXXXXX",  # linha 0 (y = 0)
-        "XXXXXXUXXXXXXXUXXXXXXXXXUXXXXXUXXXXXXXXUXXXXXUXXXXXXXXXXXUXXUXXXXXXXXXXXXXXXXXXXXUXXXXXXXXXXXXXXUXXXXX",  # linha 1 (y = 64)
-        "XXXXXXXXXXUXXXXXXXXXXUXXXXXXXXXXXUXXXXXXXXXXXXXXXXXUXXXXXXXXXXXXXXXXXUXXXXXUXXXXXXXXXXXXXXUXXXXXXXXXXX",  # linha 2 (y = 128)
-        "XXXXXXXXXXXXXXXXXXUXXXXXXXXDXXXXXXXXUXXXXXUXXXXXXXXXXXDXXXXXXXXUXXXXXXXXDXXXXXXXXXXXUXXDXXXXXUXXXXXXXX",  # linha 3 (y = 192)
-        "XXXXXXDXXXXXXXDXXXXXXXXXDXXXXXDXXXXXXXXDXXXXXDXXUXXXXXXXXDXXDXXXXXUXXXXXXXXXXXUXXDXXXXXXXXXXXXXXDXXXXX",  # linha 4 (y = 256)
-        "XXXXXXXXXXDXXXXXXXXXXDXXXXXXXXXXXDXXXXXXXXXXXXXXXXXDXXXXXXXXXXXXXXXXXDXXXXXDXXXXXXXXXXXXXXDXXXXXXXXXXX",  # linha 5 (y = 320)
-        "XXXXXXXXXXXXXXXXXXDXXXXXXXXXXXXXXXXXDXXXXXDXXXXXXXXXXXXXXXXXXXXDXXXXXXXXXXXXXXXXXXXXDXXXXXXXXDXXXXXXXX",  # linha 6 (y = 384)
-        "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXDXXXXXXXXXXXXXXXXXDXXXXXXXXXXXDXXXXXXXXXXXXXXXXXXXXXXX",  # linha 7 (y = 448)
-    ]
 
 
 tiles_mapa = {
@@ -71,24 +61,10 @@ tiles_mapa = {
 obstaculos = []      
 colliders_mapa = []
 
+GAP_ENTRE_CANOS = 110
+Y_GAP_MIN_ENTRE_CANOS = 80
+Y_GAP_MAX_ENTRE_CANOS = CHAO_Y - GAP_ENTRE_CANOS - 80
 
-# for i in range(len(mapa_joguinho)):
-#     for j in range(len(mapa_joguinho[i])):
-#         letra = mapa_joguinho[i][j]
-#         x_mundo = j * tile_size_joguinho
-
-#         if letra == "D":  # Cano de baixo
-#             y_mundo = i * tile_size_joguinho
-#             rect = pygame.Rect(x_mundo, y_mundo, LARGURA_PIPE_CANO, ALTURA_PIPE_CANO)
-#             obstaculos.append((pipe_cano_baixo, rect))
-#             colliders_mapa.append(rect)
-
-#         elif letra == "U":  # Cano de cima
-#             y_boca = (i + 1) * tile_size_joguinho
-#             y_mundo = y_boca - ALTURA_PIPE_CANO
-#             rect = pygame.Rect(x_mundo, y_mundo, LARGURA_PIPE_CANO, ALTURA_PIPE_CANO)
-#             obstaculos.append((pipe_cano_cima, rect))
-#             colliders_mapa.append(rect)
 
 while True:
     for event in pygame.event.get():
@@ -115,11 +91,29 @@ while True:
     LIMITE_DIREITO_MAPA = LARGURA_BACKGROUND - mapa_x
 
     if LIMITE_DIREITO_MAPA >= coordenada_x_prox_elem:
-        rect = pygame.Rect(coordenada_x_prox_elem, 300, LARGURA_PIPE_CANO, ALTURA_PIPE_CANO)
-        obstaculos.append((pipe_cano_baixo, rect))
-        colliders_mapa.append(rect)
+        y_topo_buraco = random.randint(Y_GAP_MIN_ENTRE_CANOS, Y_GAP_MAX_ENTRE_CANOS)
+
+        rect_cima = pygame.Rect(
+            coordenada_x_prox_elem,
+            y_topo_buraco - ALTURA_PIPE_CANO,
+            LARGURA_PIPE_CANO,
+            ALTURA_PIPE_CANO
+        )
+        obstaculos.append((pipe_cano_cima, rect_cima))
+        colliders_mapa.append(rect_cima)
+
+        rect_baixo = pygame.Rect(
+            coordenada_x_prox_elem,
+            y_topo_buraco + GAP_ENTRE_CANOS,
+            LARGURA_PIPE_CANO,
+            ALTURA_PIPE_CANO
+        )
+        obstaculos.append((pipe_cano_baixo, rect_baixo))
+        colliders_mapa.append(rect_baixo)
+
         coordenada_x_prox_elem += TAM_PASSO_GERAR_NOVO_ELEM
     
+    #logica pra deletar os canos gerados q n aparecem mais na tela
     while (len(colliders_mapa) > 0) and (colliders_mapa[0].right + mapa_x < 0):
         obstaculos.pop(0) 
         colliders_mapa.pop(0)
@@ -177,7 +171,6 @@ while True:
     #           DESENHO DO YELLOWBIRD
     frame_atual = yellowbird_frames[yellowbird_curr_frame]
     screen.blit(frame_atual, (pos_x, pos_y)) #Desenha o player 
-    pygame.draw.rect(screen, "yellow", (pos_x, pos_y, LARGURA_YELLOWBIRD, ALTURA_YELLOWBIRD), 2) #hitbox player
 
     
 
