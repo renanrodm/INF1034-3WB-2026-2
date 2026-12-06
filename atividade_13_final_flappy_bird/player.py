@@ -2,13 +2,14 @@ import pygame
 import config
 
 
-def config_player():
+def config_player(skin="amarelo"):
     return {
         "pos_x": config.PLAYER_POS_X,
         "pos_y": config.PLAYER_POS_Y_INICIAL,
         "vel_y": 0,
         "anim_time": 0,
         "curr_frame": 0,
+        "skin": skin,
     }
 
 
@@ -30,14 +31,14 @@ def atualizar_fisica_y(jogador, delta_time, mapa_x, colliders_mapa, recursos):
     jogador["vel_y"] += config.GRAVIDADE * delta_time
     jogador["pos_y"] += jogador["vel_y"] * delta_time
 
-    # Não deixa o jogador ultrapassare o teto
+    # Não deixa o jogador ultrapassar o teto
     if jogador["pos_y"] < 0:
         jogador["pos_y"] = 0
         jogador["vel_y"] = 0
 
     colidiu = False
 
-    # Não deixa o jogador ultrapassar o chao
+    # Não deixa o jogador ultrapassar o chão
     if (jogador["pos_y"] + recursos["altura_player"]) > config.CHAO_Y:
         jogador["pos_y"] = config.CHAO_Y - recursos["altura_player"]
         jogador["vel_y"] = 0
@@ -53,7 +54,8 @@ def atualizar_fisica_y(jogador, delta_time, mapa_x, colliders_mapa, recursos):
 
 
 def atualizar_animacao(jogador, delta_time, recursos):
-    total_frames = len(recursos["yellowbird_frames"])
+    frames = recursos["skins"][jogador["skin"]]
+    total_frames = len(frames)
     jogador["anim_time"] += delta_time
 
     if jogador["anim_time"] / 1000 > config.PLAYER_ANIM_INTERVALO:
@@ -62,5 +64,6 @@ def atualizar_animacao(jogador, delta_time, recursos):
 
 
 def desenhar(screen, jogador, recursos):
-    frame_atual = recursos["yellowbird_frames"][jogador["curr_frame"]]
+    frames = recursos["skins"][jogador["skin"]]
+    frame_atual = frames[jogador["curr_frame"]]
     screen.blit(frame_atual, (jogador["pos_x"], jogador["pos_y"]))
