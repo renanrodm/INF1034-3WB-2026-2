@@ -41,4 +41,5 @@ def carregar_assets():
         "largura_chao": largura_chao,
         "fonte_titulo": pygame.font.Font(None, 56),
         "fonte_texto": pygame.font.Font(None, 28),
+        "fonte_pequena": pygame.font.Font(None, 24),
     }

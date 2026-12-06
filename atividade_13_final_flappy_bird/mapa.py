@@ -7,9 +7,18 @@ def config_mapa(recursos):
     return {
         "mapa_x": 0,
         "coordenada_x_prox_elem": config.LARGURA_TELA,
+        "proxima_linha_ponto": config.LARGURA_TELA + recursos["largura_pipe"],
         "obstaculos": [],
         "colliders": [],
     }
+
+
+def verificar_ponto(estado_mapa, pos_x_player):
+    pos_mundo_player = pos_x_player - estado_mapa["mapa_x"]
+    if pos_mundo_player > estado_mapa["proxima_linha_ponto"]:
+        estado_mapa["proxima_linha_ponto"] += config.TAM_PASSO_GERAR_NOVO_ELEM
+        return 1
+    return 0
 
 
 def gerar_par_canos(estado_mapa, recursos):
