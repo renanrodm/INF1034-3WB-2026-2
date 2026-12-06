@@ -1,4 +1,3 @@
-import random
 import sys
 import pygame
 from pygame.locals import QUIT
@@ -29,7 +28,6 @@ while True:
 
     clock.tick(config.FPS)
     delta_time = clock.get_time()
-    
     old_mapa_x = mapa.atualizar(estado_mapa, delta_time, recursos)
 
     # ==================================
@@ -42,7 +40,9 @@ while True:
     # ==================================
     #    FÍSICA E ANIMAÇÃO DO PLAYER
     # ==================================
-    player.atualizar_fisica_y(jogador, delta_time, estado_mapa["mapa_x"], estado_mapa["colliders"], recursos)
+    player.atualizar_fisica_y(
+        jogador, delta_time, estado_mapa["mapa_x"], estado_mapa["colliders"], recursos
+    )
     player.atualizar_animacao(jogador, delta_time, recursos)
 
     # ==================================
