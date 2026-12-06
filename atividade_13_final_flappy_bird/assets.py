@@ -10,9 +10,15 @@ def carregar_assets():
     pipe_cano_cima = pygame.transform.flip(pipe_cano_baixo, False, True)
 
     yellowbird_frames = [
-        pygame.image.load(pasta_assets / "player" / "yellowbird-downflap.png").convert_alpha(),
-        pygame.image.load(pasta_assets / "player" / "yellowbird-midflap.png").convert_alpha(),
-        pygame.image.load(pasta_assets / "player" / "yellowbird-upflap.png").convert_alpha(),
+        pygame.image.load(
+            pasta_assets / "player" / "yellowbird-downflap.png"
+        ).convert_alpha(),
+        pygame.image.load(
+            pasta_assets / "player" / "yellowbird-midflap.png"
+        ).convert_alpha(),
+        pygame.image.load(
+            pasta_assets / "player" / "yellowbird-upflap.png"
+        ).convert_alpha(),
     ]
 
     chao = pygame.image.load(pasta_assets / "base.png").convert()
@@ -33,4 +39,6 @@ def carregar_assets():
         "largura_player": largura_player,
         "altura_player": altura_player,
         "largura_chao": largura_chao,
+        "fonte_titulo": pygame.font.Font(None, 56),
+        "fonte_texto": pygame.font.Font(None, 28),
     }
