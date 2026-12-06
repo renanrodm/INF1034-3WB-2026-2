@@ -2,22 +2,37 @@ from pathlib import Path
 
 DIRETORIO_BASE = Path(__file__).parent
 
-#valores de janelas
+# valores de janelas
 TITULO_JOGO = "Flappy Bird"
 FPS = 60
-LARGURA_TELA = 288
+LARGURA_TELA = 576
 ALTURA_TELA = 512
 CHAO_Y = ALTURA_TELA - 30
 
-#valores para fisica do player
+# valores para fisica do player
 PLAYER_POS_X = 48
+PLAYER_POS_Y_INICIAL = ALTURA_TELA // 2
 GRAVIDADE = 0.001
 FORCA_PULO = -0.35
 PLAYER_ANIM_INTERVALO = 0.1
 
-#valores para mapa e obstaculos
+# valores para mapa e obstaculos
 VEL_MAPA = 0.2
 TAM_PASSO_GERAR_NOVO_ELEM = 220
 GAP_ENTRE_CANOS = 110
 Y_GAP_MIN_ENTRE_CANOS = 80
 Y_GAP_MAX_ENTRE_CANOS = CHAO_Y - GAP_ENTRE_CANOS - 80
+
+# Estdos do jogo
+ESTADO_INICIO = "INICIO"
+ESTADO_JOGANDO = "JOGANDO"
+ESTADO_GAME_OVER = "GAME_OVER"
+ESTADO_VITORIA = "VITORIA"
+
+# Cores
+COR_BRANCO = (255, 255, 255)
+COR_PRETO = (0, 0, 0)
+COR_AMARELO = (255, 220, 60)
+COR_VERMELHO = (255, 80, 80)
+COR_VERDE = (80, 220, 120)
+COR_CINZA = (190, 190, 190)
